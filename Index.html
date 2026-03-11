@@ -1,0 +1,56 @@
+# TikTok Coin Simulator
+
+# Initialize user balance
+user_balance = 0
+coin_price = 0.05  # $0.05 per coin
+
+# Store transactions
+transactions = []
+
+def buy_coins(amount):
+    global user_balance
+    global transactions
+    cost = amount * coin_price
+    user_balance += amount
+    transactions.append(f"Bought {amount} coins for ${cost:.2f}")
+    print(f"Successfully bought {amount} coins for ${cost:.2f}.")
+
+def show_balance():
+    print(f"Your current coin balance: {user_balance} coins")
+
+def show_transactions():
+    if transactions:
+        print("Transaction history:")
+        for t in transactions:
+            print(t)
+    else:
+        print("No transactions yet.")
+
+# Simple menu
+while True:
+    print("\n--- TikTok Coin Simulator ---")
+    print("1. Buy coins")
+    print("2. Show balance")
+    print("3. Show transactions")
+    print("4. Exit")
+    
+    choice = input("Enter your choice: ")
+    
+    if choice == "1":
+        try:
+            amount = int(input("Enter number of coins to buy: "))
+            if amount > 0:
+                buy_coins(amount)
+            else:
+                print("Please enter a positive number.")
+        except ValueError:
+            print("Invalid input. Enter a number.")
+    elif choice == "2":
+        show_balance()
+    elif choice == "3":
+        show_transactions()
+    elif choice == "4":
+        print("Goodbye!")
+        break
+    else:
+        print("Invalid choice. Please select 1-4.")
